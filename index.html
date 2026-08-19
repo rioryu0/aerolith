@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AEROLITH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layers.css">
+  <link rel="stylesheet" href="styles/particles.css">
+  <link rel="stylesheet" href="styles/ui.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="loading-pulse"></div>
+    <p>Locating your atmosphere...</p>
+  </div>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <main class="atmosphere" id="atmosphere">
+    <section class="layer layer--ground" id="layer-ground" data-layer="ground">
+      <div class="layer-content">
+        <div class="current-weather">
+          <h1 class="temp" id="current-temp" data-temp="" data-uv="low">--°</h1>
+          <p class="condition" id="current-condition">--</p>
+          <p class="advice" id="current-advice">--</p>
+        </div>
+        <div class="ground-meta">
+          <span id="current-humidity">--%</span>
+          <span id="current-wind">-- km/h</span>
+        </div>
+        <div class="sun-track" id="sun-track">
+          <svg class="sun-arc-mini" viewBox="0 0 200 40">
+            <path d="M 10 40 A 90 36 0 0 1 190 40" />
+            <circle class="sun-glow" cx="10" cy="40" r="5" />
+          </svg>
+          <div class="sun-label" id="sun-label">--</div>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span>Climb</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <section class="layer layer--cloud" id="layer-cloud" data-layer="cloud">
+      <div class="layer-content">
+        <h2>Next 8 Hours</h2>
+        <div class="hourly-ribbon" id="hourly-ribbon"></div>
+      </div>
+    </section>
+
+    <section class="layer layer--jet" id="layer-jet" data-layer="jet">
+      <div class="layer-content">
+        <h2>This Week</h2>
+        <div class="weekly-flow" id="weekly-flow"></div>
+      </div>
+    </section>
+
+    <section class="layer layer--exo" id="layer-exo" data-layer="exo">
+      <div class="layer-content">
+        <div class="celestial-body">
+          <div class="sun-data">
+            <span id="sunrise-time">--:--</span>
+            <div class="sun-arc"></div>
+            <span id="sunset-time">--:--</span>
+          </div>
+          <div class="moon-phase" id="moon-phase"></div>
+          <div class="air-quality" id="air-quality">
+            <span class="aqi-value">--</span>
+            <span class="aqi-label">Air Quality</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint scroll-hint--top">
+        <div class="scroll-arrow scroll-arrow--up"></div>
+        <span>Descend</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="location-sheet" id="location-sheet">
+    <button class="location-trigger" id="location-trigger">
+      <span id="location-name">Detecting...</span>
+      <svg class="icon-location" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </button>
+    <div class="location-panel" id="location-panel">
+      <input type="text" id="city-search" placeholder="Search city..." autocomplete="off">
+      <ul class="location-results" id="location-results"></ul>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/geolocation.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

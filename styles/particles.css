@@ -1,0 +1,17 @@
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer--ground .layer-content {
+  filter: blur(0.3px);
+}
+
+.layer--cloud .layer-content {
+  filter: none;
+}
